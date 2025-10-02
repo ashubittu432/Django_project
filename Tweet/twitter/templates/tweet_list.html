@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block title %}
+  Twitter Home Page
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="mb-4">Welcome to Twitter Home Page</h1>
+
+    <!-- Create Tweet Button -->
+    <a class="btn btn-primary mb-4" href="{% url 'tweet_create' %}">Create Tweet</a>
+
+    <!-- Tweets Section -->
+    {% if tweets %}
+      <div class="d-flex flex-wrap gap-4">
+        {% for tweet in tweets %}
+          <div class="card" style="width: 18rem;">
+            {% if tweet.photo %}
+              <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet image">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ tweet.user.username }}</h5>
+              <p class="card-text">{{ tweet.content|linebreaksbr }}</p>
+              {% if tweet.user == user %}
+              <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-sm btn-primary">Edit</a>
+              <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-sm btn-danger">Delete</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No tweets found. Be the first to <a href="{% url 'tweet_create' %}">post one</a>!</p>
+    {% endif %}
+  </div>
+{% endblock %}
+
+

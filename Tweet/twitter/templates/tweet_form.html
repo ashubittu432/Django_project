@@ -1,0 +1,15 @@
+{% extends "layout.html" %} 
+{% block title %}
+ HOME PAGE 
+ {% endblock %} 
+ {% block content %}
+<h1>Welcome to Django project</h1>
+<h2>{% if form.instance.id %}Edit Tweet
+    {% else %}Create tweet {% endif %}
+    <form  method="post" class="form" enctype="multipart/form-data">{{form.as_p}}
+        {% csrf_token %}
+    <button type="submit" class="btn btn warning">submit</button> </form>
+    <a href="{url 'tweet_list' %}">Back to tweet List</a>   
+</h2>
+
+{% endblock %}

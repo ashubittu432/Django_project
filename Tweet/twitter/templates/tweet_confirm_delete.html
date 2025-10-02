@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}
+  HOME PAGE
+{% endblock %}
+
+{% block content %}
+  <h1>Welcome to Home Page</h1>
+  <h2>Are you sure you want to delete this tweet?</h2>
+
+  <!-- Optional: Show tweet content -->
+  <div class="card my-3" style="width: 24rem;">
+    {% if tweet.photo %}
+      <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet image">
+    {% endif %}
+    <div class="card-body">
+      <h5 class="card-title">{{ tweet.user.username }}</h5>
+      <p class="card-text">{{ tweet.content }}</p>
+    </div>
+  </div>
+
+  <!-- Delete Form -->
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a href="{% url 'tweet_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+{% endblock %}
+
